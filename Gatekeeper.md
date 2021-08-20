@@ -31,7 +31,7 @@ specified in the `ConstraintTemplate` custom resource.
 
 ## Defining a policy
 
-The following policy has a descriptive name `k3srequiredlabels`. It
+The following policy has a descriptive name `k8srequiredlabels`. It
 will make Gatekeeper define a CRD with kind `K8sRequiredLabels` (the
 name on `.spec.crd.spec.names.kind`), and `apiVersion`
 `constraints.gatekeeper.sh/v1beta1` that can be used to instantiate
