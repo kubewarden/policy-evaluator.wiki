@@ -107,9 +107,7 @@ follows -- represented as JSON:
 {
   "input": {
     "review": {
-      "object": {
-        <Kubernetes API object to be reviewed in JSON format>
-      }
+      <Kubernetes AdmissionRequest to be reviewed in JSON format>
     },
     "parameters": {
       <properties defined in the OpenAPI v3 schema of the ConstraintTemplate in JSON format>
