@@ -186,53 +186,6 @@ What will accept the request. If any `deny` statement is present, then
 }
 ```
 
-### Example policies
-
-The following is a sample policy [defined in the
-documentation](https://www.openpolicyagent.org/docs/latest/kubernetes-tutorial/#4-define-a-policy-and-load-it-into-opa-via-kubernetes)
-that checks for a FQDN whitelist for ingress objects.
-
-```rego
-package kubernetes.admission
-
-import data.kubernetes.namespaces
-
-operations = {"CREATE", "UPDATE"}
-
-deny[msg] {
-	input.request.kind.kind == "Ingress"
-	operations[input.request.operation]
-	host := input.request.object.spec.rules[_].host
-	not fqdn_matches_any(host, valid_ingress_hosts)
-	msg := sprintf("invalid ingress host %q", [host])
-}
-
-valid_ingress_hosts = {host |
-	whitelist := namespaces[input.request.namespace].metadata.annotations["ingress-whitelist"]
-	hosts := split(whitelist, ",")
-	host := hosts[_]
-}
-
-fqdn_matches_any(str, patterns) {
-	fqdn_matches(str, patterns[_])
-}
-
-fqdn_matches(str, pattern) {
-	pattern_parts := split(pattern, ".")
-	pattern_parts[0] == "*"
-	str_parts := split(str, ".")
-	n_pattern_parts := count(pattern_parts)
-	n_str_parts := count(str_parts)
-	suffix := trim(pattern, "*.")
-	endswith(str, suffix)
-}
-
-fqdn_matches(str, pattern) {
-    not contains(pattern, "*")
-    str == pattern
-}
-```
-
 ## Outputs
 
 OPA policies return a JSON object. The JSON objects are complately up
@@ -271,3 +224,5 @@ following result:
   }
 ]
 ```
+
+In OPA, policies have to return the Kubernetes `AdmissionReview` object.
