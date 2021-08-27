@@ -122,7 +122,7 @@ Outputs in Gatekeeper are formed by a list of `violations`. If the
 list of `violations` is empty, it is assumed that the request is
 accepted.
 
-A `violation` might contain a `msg` and `details` attributes, such as:
+A `violation` might contain a `msg` attribute, such as:
 
 ```rego
 violation[{"msg": msg, "details": {}}] {
@@ -138,5 +138,5 @@ contain arbitrary content about the rejection and values that lead to
 the rejection of the request. Example:
 
 ```rego
-violation[{"msg": "some labels are missing", "details": {"missing_labels": missing_labels}}] {
+violation[{"msg": "some labels are missing"}] {
 ```
